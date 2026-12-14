@@ -18,8 +18,6 @@ Core delivery platform Node.js Backend Template.
   - [MongoDB Locks](#mongodb-locks)
   - [Proxy](#proxy)
 - [Docker](#docker)
-  - [Development image](#development-image)
-  - [Production image](#production-image)
   - [Docker Compose](#docker-compose)
   - [Dependabot](#dependabot)
   - [SonarCloud](#sonarcloud)
