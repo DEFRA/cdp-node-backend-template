@@ -15,6 +15,9 @@ jobs:
   pr-validator:
     name: Run Pull Request Checks
     runs-on: ubuntu-latest
+#    permissions: # uncomment with the SonarCloud steps below
+#      contents: read
+#      id-token: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -40,9 +43,15 @@ jobs:
           docker build --no-cache --tag cdp-node-backend-template .
           exit $?
 
+#      - name: SonarCloud Auth
+#        if: github.actor != 'dependabot[bot]'
+#        id: sonar-auth
+#        uses: SonarSource/sonarqube-auth-action@v1.2
+#
 #      - name: SonarCloud Scan
 #        if: github.actor != 'dependabot[bot]'
-#        uses: SonarSource/sonarqube-scan-action@v5.3.1 #  (or check latest version on https://github.com/marketplace/actions/official-sonarqube-scan)
-#        env:
-#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-#          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+#        uses: SonarSource/sonarqube-scan-action@v8.5.1
+#        with:
+#          args: >
+#            -Dsonar.organization=${{ steps.sonar-auth.outputs.organization }}
+#            -Dsonar.projectKey=${{ steps.sonar-auth.outputs.project-key }}
