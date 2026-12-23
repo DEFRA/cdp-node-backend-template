@@ -72,6 +72,10 @@ To test the application run:
 npm run test
 ```
 
+Tests need Docker: [Testcontainers](https://node.testcontainers.org/modules/mongodb/) starts one MongoDB container per
+test run, and each test file gets its own database. The MongoDB version used in tests lives in
+`.vite/mongo/Dockerfile`, so Dependabot can keep it up to date there.
+
 ### Production
 
 To mimic the application running in `production` mode locally run:
