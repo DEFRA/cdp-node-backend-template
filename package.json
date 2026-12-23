@@ -55,7 +55,7 @@
     "eslint": "9.39.5",
     "husky": "9.1.7",
     "neostandard": "0.13.0",
-    "prettier": "3.9.10",
+    "prettier": "3.10.2",
     "vitest": "4.1.11",
     "vitest-fetch-mock": "0.4.5"
   }
